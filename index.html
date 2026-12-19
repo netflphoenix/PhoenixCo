@@ -66,8 +66,11 @@ details.fd>summary{list-style:none;cursor:pointer;display:inline-flex;padding:9p
 @media(max-width:760px){body.hb #bar{display:flex}body.hb #wa{bottom:78px}body.hb main{padding-bottom:140px}}
 .row .mk{width:42px;height:42px;font-size:.9rem}.bump{animation:bp .35s}@keyframes bp{50%{transform:scale(1.35)}}.btn.ok{background:#1faa59}
 textarea.f,.f{color:#f1f7ff}.f::placeholder{color:#7d98b0}textarea.f{resize:vertical;min-height:110px}input[type=file].f{padding:8px}.err{color:#ffb8bd;margin:0;min-height:1.2em}
+@media(max-width:600px){#pg.pc2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pg.pc2 .box{padding:12px}#pg.pc2 .top{flex-direction:column;align-items:flex-start;gap:8px}#pg.pc2 .pc h3{font-size:1.05rem}#pg.pc2 .mk{width:44px;height:44px}#pg.pc2 .price{font-size:1.25rem}#pg.pc2 .btn{padding:9px 8px;font-size:.85rem}#pg.pc2 select.f{padding:8px 6px;font-size:.85rem}#pg.pc2 small{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>const QRP=['qr-breb.png','assets/qr-breb.png','images/qr-breb.png','img/qr-breb.png','public/qr-breb.png','QR-breb.png'];
+function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i;im.src=QRP[i]}else im.parentNode.textContent='No se encontró qr-breb.png. Debe estar en la misma carpeta que el archivo HTML de la página.'}</script>
 </head>
 <body>
 <header><div class="bar">
@@ -155,7 +158,7 @@ textarea.f,.f{color:#f1f7ff}.f::placeholder{color:#7d98b0}textarea.f{resize:vert
    <h3 style="color:var(--c)">Paga a nuestra llave o QR</h3>
    <div class="key">Llave Bre-B: <span id="key">0090688215</span><button class="btn sec" id="copy">Copiar llave</button></div>
    <div>Titular: <b>CUENTAS PHOENIX CO.</b></div>
-   <div class="qr"><img src="qr-breb.png" alt="Código QR de pago Bre-B de Cuentas Phoenix" onerror="this.parentNode.textContent='Coloca tu imagen qr-breb.png junto a este archivo para mostrar el código QR.'"></div>
+   <div class="qr"><img src="qr-breb.png" alt="Código QR de pago Bre-B de Cuentas Phoenix" onerror="qrNext(this)"></div>
    <p style="color:var(--m);margin:0">Cuando pagues, pulsa «Enviar comprobante» y adjunta la captura en WhatsApp.</p>
    <div class="cta" style="margin:0"><button class="btn" id="send">Enviar comprobante</button><button class="btn sec" id="ct2">Copiar monto</button><button class="btn sec" data-p="inicio">Volver al inicio</button></div>
   </div>
@@ -327,7 +330,7 @@ $('#fc').onclick=()=>{['q','pl','md','pr','so'].forEach(i=>$('#'+i).value='');re
 const ok=b=>{if(b.classList.contains('ok'))return;const t=b.textContent;b.textContent='✓ Añadido';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1200)};
 const inR=(x,r)=>{if(!r)return true;const[a,b]=r.split('-').map(Number);return x>=a&&x<=b};
 function render(){
- const g=$('#pg');g.replaceChildren();
+ const g=$('#pg');g.replaceChildren();g.classList.toggle('pc2',page!=='combos');
  if(page==='combos'){['o','g'].forEach(t=>g.append(comboCard(t)));$('#rc').textContent='2 colecciones, 26 combos cada una';$('#nr').classList.add('hidden');return}
  const q=$('#q').value.trim().toLowerCase(),pl=$('#pl').value,md=$('#md').value,pr=$('#pr').value,so=$('#so').value;
  let items=DATA[page].filter(p=>(page!=='revendedores'||!rcat||p.cat===rcat)&&(!q||(p.name+' '+p.plat).toLowerCase().includes(q))&&(!pl||p.plat===pl)&&(p.v.length?p.v.some(x=>(!md||x[0].includes(md))&&(!pr||x[1]&&inR(x[1],pr))):!md&&!pr));
