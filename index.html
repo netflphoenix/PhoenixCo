@@ -35,7 +35,7 @@ main{max-width:1280px;margin:auto;padding:36px 16px 80px}
 .btn:hover:not(:disabled){filter:brightness(1.15)}.sec{background:#132d49;border:1px solid var(--l)}.dng{background:#3a1720;color:#ffb8bd;border:1px solid #874456}
 .box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:18px}
 .hero{display:grid;gap:28px;padding:28px 0 36px}
-.hero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:20ch}.hm{width:min(70%,250px);justify-self:center;animation:fl 4s ease-in-out infinite;filter:drop-shadow(0 12px 24px #000a)}@keyframes fl{50%{transform:translateY(-10px)}}@media(min-width:760px){.hero{grid-template-columns:1.25fr .75fr;align-items:center}.hm{width:min(100%,300px)}}.hero h1 span{color:var(--e)}
+.hero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:20ch}.hm{width:min(70%,250px);justify-self:center;image-rendering:auto}@media(min-width:760px){.hero{grid-template-columns:1.25fr .75fr;align-items:center}.hm{width:min(100%,300px)}}.hero h1 span{color:var(--e)}
 .hero p{color:#c9dcee;max-width:52ch;font-size:1.1rem}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .cat{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit;cursor:pointer}.cat:hover{border-color:var(--c)}.cat p{color:var(--m);margin:0;flex:1;font-size:.95rem}.cat b{color:var(--c)}
@@ -75,8 +75,10 @@ textarea.f,.f{color:#f1f7ff}.f::placeholder{color:#7d98b0}textarea.f{resize:vert
 @media(max-width:600px){#pg.pc2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pg.pc2 .box{padding:12px}#pg.pc2 .top{flex-direction:column;align-items:flex-start;gap:8px}#pg.pc2 .pc h3{font-size:1.05rem}#pg.pc2 .mk{width:44px;height:44px}#pg.pc2 .price{font-size:1.25rem}#pg.pc2 .btn{padding:9px 8px;font-size:.85rem}#pg.pc2 select.f{padding:8px 6px;font-size:.85rem}#pg.pc2 small{overflow-wrap:anywhere}}
 .opts{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts legend{font-size:.8rem;color:#b9d8ed;margin-bottom:6px;padding:0}.op{display:flex;align-items:center;gap:10px;margin:0;padding:12px;border:1px solid #3b6689;border-radius:10px;background:#071422;font-size:1rem;color:#f1f7ff;cursor:pointer}.op:has(input:checked){border-color:var(--c);background:#0f2b45}.op input{accent-color:var(--b);width:18px;height:18px;margin:0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;text-align:center}
-.say{display:flex;align-items:center;gap:12px;margin:0 0 16px}.say .ms{width:84px;height:auto;flex:none;filter:drop-shadow(0 6px 14px #0008)}.say p{margin:0;background:var(--p);border:1px solid var(--l);border-radius:14px 14px 14px 4px;padding:10px 14px;color:#d4e8fa;max-width:52ch}.empty .ms{width:110px;display:block;margin:0 auto 8px}
+.say{display:flex;align-items:center;gap:12px;margin:0 0 16px}.say .ms{width:84px;height:auto;flex:none}.say p{margin:0;background:var(--p);border:1px solid var(--l);border-radius:14px 14px 14px 4px;padding:10px 14px;color:#d4e8fa;max-width:52ch}.empty .ms{width:110px;display:block;margin:0 auto 8px}
 #dfm{position:fixed;inset:0;background:#000c;z-index:80;display:grid;place-items:center;padding:16px}.dfb{background:var(--p);border:1px solid var(--c);border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px}.dfb img.df{width:100%;height:auto;border-radius:12px}
+.cimg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:12px;cursor:zoom-in;border:1px solid var(--l)}
+#zm{position:fixed;inset:0;background:#000d;z-index:90;overflow:auto;display:grid;place-items:start center;padding:16px;cursor:zoom-out}#zm img{width:min(100%,720px);height:auto;border-radius:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>const QRP=['qr-breb.png','assets/qr-breb.png','images/qr-breb.png','img/qr-breb.png','public/qr-breb.png','QR-breb.png'];
@@ -208,6 +210,7 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
   <button class="btn" id="dfok">Entendido</button>
  </div>
 </div>
+<div id="zm" class="hidden" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><img id="zi" alt=""></div>
 <div id="veil" class="hidden"></div>
 <aside id="drawer" aria-label="Carrito de compras" inert>
  <header><h2 style="margin:0">Tu carrito</h2><button class="btn sec" id="cclose" aria-label="Cerrar carrito">✕</button></header>
@@ -399,7 +402,7 @@ function prodCard(p){
 function comboCard(t){
  const d=document.createElement('article');d.className='box pc';
  const gen=t==='g';
- d.innerHTML=`<h3 style="font-size:1.6rem">Combos ${gen?'genéricos':'originales'}</h3><p style="color:var(--m);margin:0">${gen?'Componentes genéricos, salvo donde dice «original».':'Componentes originales, salvo donde dice «genérico».'}</p>
+ d.innerHTML=`<h3 style="font-size:1.6rem">Combos ${gen?'genéricos':'originales'}</h3><img class="cimg" tabindex="0" src="${gen?'combogenerico.png':'combooriginal.png'}" alt="Lista de precios de los combos de pantallas ${gen?'genéricas':'originales'}. Toca para ampliar." loading="lazy" onerror="this.remove()"><p style="color:var(--m);margin:0">${gen?'Componentes genéricos, salvo donde dice «original».':'Componentes originales, salvo donde dice «genérico».'}</p>
  <div><label>Elige tu combo</label><select class="f">${CODES.map((_,k)=>`<option value="${k}">Combo ${k+1}: ${names(t,k).join(' + ')}</option>`).join('')}</select></div>
  <div class="chips"></div><div><label>Cantidad</label><input class="f" type="number" min="1" max="99" value="1"></div>
  <p class="gift hidden">Incluye obsequio</p><div class="price"></div><button class="btn">Añadir al carrito</button>`;
@@ -438,6 +441,9 @@ $('#send').onclick=()=>{
  if(!cart.length)return wa('Hola, quiero consultar cómo enviar mi comprobante a Cuentas Phoenix. Este mensaje no confirma el pago.');
  wa('Hola, quiero iniciar este pedido en Cuentas Phoenix:\n\n'+cart.map((x,i)=>`${i+1}. ${x.name}\n${x.det}\nCantidad: ${x.q}\nSubtotal: ${money(x.price*x.q)}`).join('\n\n')+'\n\nTotal general: '+money(total())+'\n\nEste mensaje inicia el pedido y no confirma el pago. Adjunto mi comprobante para su verificación.',cart.some(x=>String(x.k).startsWith('R|'))?PH2:PH)};
 
+document.addEventListener('click',e=>{const i=e.target.closest('.cimg');if(i){$('#zi').src=i.src;$('#zi').alt=i.alt;$('#zm').classList.remove('hidden')}});
+$('#zm').onclick=()=>$('#zm').classList.add('hidden');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#zm').classList.add('hidden');if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('cimg'))e.target.click()});
 const dfm=$('#dfm'),dfClose=()=>{dfm.classList.add('hidden');ls('phoenix-dif','1')},dfOpen=()=>{dfm.classList.remove('hidden');$('#dfok').focus()};
 $('#dfok').onclick=dfClose;dfm.onclick=e=>{if(e.target===dfm)dfClose()};$('#dfo').onclick=dfOpen;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dfm.classList.contains('hidden'))dfClose()});
