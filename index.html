@@ -99,7 +99,7 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
    <h1>Bienvenido a la página web de <span>Cuentas Phoenix</span></h1>
    <p>Streaming, combos, música, herramientas de IA y más en un solo lugar. Elige, paga con Bre-B y recibe atención por WhatsApp.</p>
    <div class="hs"><input class="f" id="hq" type="search" placeholder="Busca Netflix, Spotify, ChatGPT…" aria-label="Buscar en todo el catálogo"><button class="btn" id="hgo">Buscar</button></div>
-   <div class="cta"><button class="btn" data-p="cuentas-individuales">Ver cuentas</button><button class="btn sec" data-p="combos">Ver combos</button></div>
+   <div class="cta"><button class="btn" data-p="tienda">Ir a la tienda</button></div>
   </div>
   <img class="hm" src="mascota.png" alt="Mascota de Cuentas Phoenix, un robot que te acompaña" onerror="this.remove()">
  </div>
@@ -119,7 +119,14 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
  </div>
 </section>
 
+<section id="v-tienda" class="hidden">
+ <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Tienda</h1>
+ <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>¿Qué estás buscando? Elige una categoría para ver los productos.</p></div>
+ <div class="grid" id="tcats"></div>
+</section>
+
 <section id="v-cat" class="hidden">
+ <button class="btn sec" id="btien" data-p="tienda" style="margin-bottom:12px">← Volver a la tienda</button>
  <h1 id="ct" style="font-size:clamp(2rem,5vw,3rem)"></h1>
  <p id="ci" style="color:var(--m)"></p>
  <button class="btn sec hidden" id="rvout" style="margin-top:8px">Cerrar sesión</button>
@@ -282,7 +289,8 @@ Coursera,Coursera,19990,0
 Duolingo Pro,Duolingo,14990,9990
 LinkedIn Premium,LinkedIn,0,0`)};
 DATA['ia-diseno'][0].v=[['Compartido con 9',14990],['Compartido con 4',24990],['Cuenta completa',89990]];
-const T={'cuentas-individuales':['Cuentas individuales','Plataformas por pantalla o cuenta completa, en plan original y genérico.'],combos:['Combos','26 opciones por colección, con 1 pantalla de cada plataforma.'],musica:['Música','Servicios originales y genéricos para escuchar a tu ritmo.'],'ia-diseno':['IA y diseño','Herramientas para crear, diseñar y trabajar con inteligencia artificial.'],'otros-servicios':['Otros servicios','VPN, productividad, cursos y más soluciones digitales.'],revendedores:['Revendedores','Precios para distribuidores. Entra con tu usuario y contraseña.'],garantias:['Garantías','Reporta un problema con tu cuenta y adjunta una foto para que lo revisemos.'],'medios-de-pago':['Medios de pago','Llave Bre-B, código QR y envío de comprobante.']};
+const T={tienda:['Tienda','Cuentas de streaming, combos, música, herramientas de IA y más servicios digitales.'],'cuentas-individuales':['Cuentas individuales','Plataformas por pantalla o cuenta completa, en plan original y genérico.'],combos:['Combos','26 opciones por colección, con 1 pantalla de cada plataforma.'],musica:['Música','Servicios originales y genéricos para escuchar a tu ritmo.'],'ia-diseno':['IA y diseño','Herramientas para crear, diseñar y trabajar con inteligencia artificial.'],'otros-servicios':['Otros servicios','VPN, productividad, cursos y más soluciones digitales.'],revendedores:['Revendedores','Precios para distribuidores. Entra con tu usuario y contraseña.'],garantias:['Garantías','Reporta un problema con tu cuenta y adjunta una foto para que lo revisemos.'],'medios-de-pago':['Medios de pago','Llave Bre-B, código QR y envío de comprobante.']};
+const STORE=['cuentas-individuales','combos','musica','ia-diseno','otros-servicios'];
 const PAGES=['inicio',...Object.keys(T),'buscar'];
 const TT=p=>p==='buscar'?['Resultados de búsqueda','Resultados en todo el catálogo.']:T[p];let gq='';
 /* Combos: N=Netflix D=Disney+ P=Prime H=HBO Max C=Crunchyroll */
@@ -306,17 +314,18 @@ const badge=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;const k=Ob
 const wa=(m,to=PH)=>window.open('https://wa.me/'+to+'?text='+encodeURIComponent(m),'_blank','noopener');
 
 /* Navegación */
-$('#nav').innerHTML=Object.entries(T).map(([k,[n]])=>`<button data-p="${k}">${n}</button>`).join('');
-$('#cats').innerHTML=Object.entries(T).filter(([k])=>k!=='medios-de-pago').map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Explorar</b></button>`).join('');
+$('#nav').innerHTML=['tienda','revendedores','garantias','medios-de-pago'].map(k=>`<button data-p="${k}">${T[k][0]}</button>`).join('');
+$('#cats').innerHTML=['tienda','garantias','revendedores'].map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Entrar</b></button>`).join('');
+$('#tcats').innerHTML=STORE.map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Ver productos</b></button>`).join('');
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rc]');if(r){rcat=r.dataset.rc;pills();render();return}const b=e.target.closest('[data-p]');if(!b)return;closeCart();go(b.dataset.p)});
 function go(p){if(!PAGES.includes(p))p='inicio';if(location.hash!=='#'+p)location.hash=p;else show()}
 function show(){
  const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';page=p;
- const lg=p==='revendedores'&&!RVD,cat=!['inicio','medios-de-pago','garantias'].includes(p)&&!lg;$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
+ const lg=p==='revendedores'&&!RVD,cat=!['inicio','medios-de-pago','garantias','tienda'].includes(p)&&!lg;$('#v-tienda').classList.toggle('hidden',p!=='tienda');$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
  $('#v-inicio').classList.toggle('hidden',p!=='inicio');$('#v-cat').classList.toggle('hidden',!cat);$('#v-pago').classList.toggle('hidden',p!=='medios-de-pago');
- document.querySelectorAll('nav [data-p]').forEach(b=>b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const cur=STORE.includes(p)||p==='buscar'?'tienda':p;document.querySelectorAll('nav [data-p]').forEach(b=>b.dataset.p===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
- if(cat){rcat='';$('#ct').textContent=TT(p)[0];$('#ci').textContent=TT(p)[1];$('#fd').classList.toggle('hidden',p==='combos');
+ if(cat){rcat='';$('#btien').classList.toggle('hidden',p==='revendedores');$('#ct').textContent=TT(p)[0];$('#ci').textContent=TT(p)[1];$('#fd').classList.toggle('hidden',p==='combos');
   ['q','md','pr','so'].forEach(i=>$('#'+i).value='');
   const pl=$('#pl');pl.replaceChildren(new Option('Todas',''));if(p!=='combos')[...new Set(DATA[p].map(x=>x.plat))].forEach(n=>pl.add(new Option(n,n)));
   if(p==='buscar')$('#q').value=gq;pills();$('#fd').open=innerWidth>760;render()}
@@ -373,7 +382,7 @@ $('#gf').onsubmit=async e=>{e.preventDefault();
  $('#gok').scrollIntoView({block:'center'})};
 
 /* Catálogo */
-function pills(){if(page==='revendedores'){$('#pills').innerHTML=['Todo',...RVD.cats].map((n,i)=>{const v=i?n:'';return `<button data-rc="${v}" ${v===rcat?'aria-current="true"':''}>${n}</button>`}).join('');return}$('#pills').innerHTML=Object.entries(T).filter(([k])=>k!=='medios-de-pago'&&k!=='garantias').map(([k,[n]])=>`<button data-p="${k}" ${k===page?'aria-current="page"':''}>${n}</button>`).join('')}
+function pills(){if(page==='revendedores'){$('#pills').innerHTML=['Todo',...RVD.cats].map((n,i)=>{const v=i?n:'';return `<button data-rc="${v}" ${v===rcat?'aria-current="true"':''}>${n}</button>`}).join('');return}$('#pills').innerHTML=STORE.map(k=>[k,T[k]]).map(([k,[n]])=>`<button data-p="${k}" ${k===page?'aria-current="page"':''}>${n}</button>`).join('')}
 const hs=()=>{gq=$('#hq').value.trim();go('buscar')};$('#hgo').onclick=hs;$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter')hs()});
 $('#fc').onclick=()=>{['q','pl','md','pr','so'].forEach(i=>$('#'+i).value='');render()};
 const ok=b=>{if(b.classList.contains('ok'))return;const t=b.textContent;b.textContent='✓ Añadido';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},1200)};
