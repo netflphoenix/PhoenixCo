@@ -14,7 +14,7 @@
 <meta property="og:image" content="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--b:#168dff;--c:#70d9ff;--m:#a7bfd5;--e:#ff7a2f;--h:68px;--bg:#030913;--p:#0a1627;--l:#27506f}
+:root{--b:#168dff;--c:#70d9ff;--m:#a7bfd5;--e:#4fb0ff;--h:68px;--bg:#030913;--p:#0a1627;--l:#27506f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;padding-top:var(--h);background:radial-gradient(ellipse at 85% 0,#16457766,transparent 40%),radial-gradient(ellipse at 0 65%,#06395866,transparent 45%),radial-gradient(#7fc4ff55 1px,transparent 1px) 0 0/90px 90px,var(--bg);background-attachment:fixed;color:#f1f7ff;font:16px/1.55 'Fira Sans',sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:Rajdhani,sans-serif;letter-spacing:.02em;line-height:1.08;margin:0}
@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 header{position:fixed;inset:0 0 auto;height:var(--h);background:#030913ee;border-bottom:1px solid var(--l);z-index:50;backdrop-filter:blur(8px)}
 .bar{max-width:1280px;margin:auto;height:100%;display:flex;align-items:center;gap:14px;padding:0 16px}
 .logo{display:flex;align-items:center;gap:10px;background:none;border:0;font:700 1.35rem Rajdhani;letter-spacing:.05em}
-.logo i{position:relative;overflow:hidden;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.3rem Rajdhani;font-style:normal;color:transparent}.logo i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.logo i.np{background:linear-gradient(135deg,var(--e),#ffc14d);color:#2a0f00}
+.logo i{position:relative;overflow:hidden;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.3rem Rajdhani;font-style:normal;color:transparent}.logo i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.logo i.np{background:linear-gradient(135deg,#168dff,#70d9ff);color:#031a30}
 nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 nav button{background:none;border:0;padding:8px 10px;border-radius:8px;color:#d4e8fa;font-size:.92rem;white-space:nowrap}
 nav button:hover,nav button[aria-current]{color:var(--c);background:#0f2b45}
@@ -35,12 +35,12 @@ main{max-width:1280px;margin:auto;padding:36px 16px 80px}
 .btn:hover:not(:disabled){filter:brightness(1.15)}.sec{background:#132d49;border:1px solid var(--l)}.dng{background:#3a1720;color:#ffb8bd;border:1px solid #874456}
 .box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:18px}
 .hero{display:grid;gap:28px;padding:28px 0 36px}
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:13ch}.hero h1 span{color:var(--e)}
+.hero h1{font-size:clamp(2.1rem,6vw,3.8rem);max-width:20ch}.hm{width:min(70%,250px);justify-self:center;animation:fl 4s ease-in-out infinite;filter:drop-shadow(0 12px 24px #000a)}@keyframes fl{50%{transform:translateY(-10px)}}@media(min-width:760px){.hero{grid-template-columns:1.25fr .75fr;align-items:center}.hm{width:min(100%,300px)}}.hero h1 span{color:var(--e)}
 .hero p{color:#c9dcee;max-width:52ch;font-size:1.1rem}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .cat{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit;cursor:pointer}.cat:hover{border-color:var(--c)}.cat p{color:var(--m);margin:0;flex:1;font-size:.95rem}.cat b{color:var(--c)}
 .cmp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}.cmp h3{margin-bottom:8px}.cmp ul{margin:0;padding-left:18px;color:#cbd9e6}
-.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.steps div{counter-increment:s}.steps div:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--e);color:#2a0f00;font:700 1.1rem Rajdhani;margin-bottom:8px}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.steps div{counter-increment:s}.steps div:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--e);color:#031a30;font:700 1.1rem Rajdhani;margin-bottom:8px}
 h2{font-size:1.8rem;margin:36px 0 14px}
 .filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0}
 label{display:block;font-size:.8rem;color:#b9d8ed;margin-bottom:4px}
@@ -75,7 +75,9 @@ textarea.f,.f{color:#f1f7ff}.f::placeholder{color:#7d98b0}textarea.f{resize:vert
 @media(max-width:600px){#pg.pc2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pg.pc2 .box{padding:12px}#pg.pc2 .top{flex-direction:column;align-items:flex-start;gap:8px}#pg.pc2 .pc h3{font-size:1.05rem}#pg.pc2 .mk{width:44px;height:44px}#pg.pc2 .price{font-size:1.25rem}#pg.pc2 .btn{padding:9px 8px;font-size:.85rem}#pg.pc2 select.f{padding:8px 6px;font-size:.85rem}#pg.pc2 small{overflow-wrap:anywhere}}
 .opts{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts legend{font-size:.8rem;color:#b9d8ed;margin-bottom:6px;padding:0}.op{display:flex;align-items:center;gap:10px;margin:0;padding:12px;border:1px solid #3b6689;border-radius:10px;background:#071422;font-size:1rem;color:#f1f7ff;cursor:pointer}.op:has(input:checked){border-color:var(--c);background:#0f2b45}.op input{accent-color:var(--b);width:18px;height:18px;margin:0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;text-align:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.say{display:flex;align-items:center;gap:12px;margin:0 0 16px}.say .ms{width:84px;height:auto;flex:none;filter:drop-shadow(0 6px 14px #0008)}.say p{margin:0;background:var(--p);border:1px solid var(--l);border-radius:14px 14px 14px 4px;padding:10px 14px;color:#d4e8fa;max-width:52ch}.empty .ms{width:110px;display:block;margin:0 auto 8px}
+#dfm{position:fixed;inset:0;background:#000c;z-index:80;display:grid;place-items:center;padding:16px}.dfb{background:var(--p);border:1px solid var(--c);border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px}.dfb img.df{width:100%;height:auto;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>const QRP=['qr-breb.png','assets/qr-breb.png','images/qr-breb.png','img/qr-breb.png','public/qr-breb.png','QR-breb.png'];
 function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i;im.src=QRP[i]}else im.parentNode.textContent='No se encontró qr-breb.png. Debe estar en la misma carpeta que el archivo HTML de la página.'}</script>
@@ -92,15 +94,17 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
 <section id="v-inicio">
  <div class="hero">
   <div>
-   <h1>Tu universo digital, <span>renacido</span></h1>
+   <h1>Bienvenido a la página web de <span>Cuentas Phoenix</span></h1>
    <p>Streaming, combos, música, herramientas de IA y más en un solo lugar. Elige, paga con Bre-B y recibe atención por WhatsApp.</p>
    <div class="hs"><input class="f" id="hq" type="search" placeholder="Busca Netflix, Spotify, ChatGPT…" aria-label="Buscar en todo el catálogo"><button class="btn" id="hgo">Buscar</button></div>
    <div class="cta"><button class="btn" data-p="cuentas-individuales">Ver cuentas</button><button class="btn sec" data-p="combos">Ver combos</button></div>
   </div>
+  <img class="hm" src="mascota.png" alt="Mascota de Cuentas Phoenix, un robot que te acompaña" onerror="this.remove()">
  </div>
  <h2>Explora el catálogo</h2>
  <div class="grid" id="cats"></div>
  <h2>¿Cuenta original o genérica?</h2>
+ <button class="btn sec" id="dfo" style="margin-bottom:14px">Ver tabla comparativa</button>
  <div class="cmp">
   <div class="box"><h3>Original</h3><ul><li>Acceso sin problemas durante todo el mes.</li><li>Solución inmediata si hay algún inconveniente.</li><li>Renovación del mismo perfil el mes siguiente.</li></ul></div>
   <div class="box"><h3>Genérica</h3><ul><li>Precio mucho más bajo.</li><li>30 días de servicio, que pueden no ser continuos si hay fallas.</li><li>Los días sin servicio se suman al final del mes.</li></ul></div>
@@ -127,12 +131,12 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
  <button class="btn sec" id="fc" style="grid-column:1/-1;justify-self:start">Limpiar filtros</button></div></details>
  <p class="count" id="rc" aria-live="polite"></p>
  <div class="grid" id="pg"></div>
- <p class="box empty hidden" id="nr">Ningún servicio coincide con estos filtros. Cambia la búsqueda o limpia los filtros.</p>
+ <div class="box empty hidden" id="nr"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p style="margin:0">Ningún servicio coincide con estos filtros. Cambia la búsqueda o limpia los filtros.</p></div>
 </section>
 
 <section id="v-login" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:8px">Revendedores</h1>
- <p style="color:var(--m);max-width:60ch;margin:0 0 16px">Esta sección tiene precios para distribuidores. Entra con el usuario y la contraseña que te entregamos.</p>
+ <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>Esta sección tiene precios para distribuidores. Entra con el usuario y la contraseña que te entregamos.</p></div>
  <form id="lf" class="box pay" novalidate>
   <div><label for="lu">Usuario</label><input class="f" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
   <div><label for="lp">Contraseña</label><input class="f" id="lp" type="password" autocomplete="current-password"></div>
@@ -144,7 +148,7 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
 
 <section id="v-gar" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:8px">Garantías</h1>
- <p style="color:var(--m);max-width:60ch;margin:0 0 16px">Si tu cuenta tiene un problema, cuéntanos qué pasa y adjunta una foto. Con un reporte claro lo revisamos más rápido.</p>
+ <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>¿Algo no funciona con tu cuenta? Elige qué pasa y te ayudamos. Con un reporte claro lo revisamos más rápido.</p></div>
  <form id="gf" class="box pay" novalidate>
   <div><label for="ge">Correo de la cuenta</label><input class="f" id="ge" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div>
   <div><label for="gph">Tu número de WhatsApp</label><input class="f" id="gph" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 3001234567"><small style="color:var(--m)">Te escribiremos a este número para solucionar tu caso.</small></div>
@@ -175,11 +179,12 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
   <p class="err" id="ger" role="alert"></p>
   <button class="btn" id="gs" type="submit">Enviar reporte</button>
  </form>
- <div id="gok" class="box pay hidden" role="status"><h3 id="gt" style="color:var(--c)"></h3><p id="gm" style="margin:0"></p><div class="cta" style="margin:0"><button class="btn hidden" id="gw">Enviar por WhatsApp</button><button class="btn sec" id="gn">Nuevo reporte</button></div></div>
+ <div id="gok" class="box pay hidden" role="status"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><h3 id="gt" style="color:var(--c)"></h3><p id="gm" style="margin:0"></p><div class="cta" style="margin:0"><button class="btn hidden" id="gw">Enviar por WhatsApp</button><button class="btn sec" id="gn">Nuevo reporte</button></div></div>
 </section>
 
 <section id="v-pago" class="hidden">
- <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:16px">Medios de pago</h1>
+ <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Medios de pago</h1>
+ <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>¡Ya casi! Haz tu pago a la llave o al QR y envíanos el comprobante para terminar tu pedido.</p></div>
  <div class="pay">
   <div class="box"><h3 style="color:var(--c);margin-bottom:10px">Resumen de tu pedido</h3><div id="sum" style="display:grid;gap:8px"></div><p id="st" style="font:700 1.6rem Rajdhani;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--l)"></p></div>
   <div class="box" style="display:grid;gap:12px">
@@ -195,11 +200,19 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
 </main>
 <footer>Cuentas Phoenix · Tu universo digital</footer>
 
+<div id="dfm" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dft">
+ <div class="dfb">
+  <div class="say" style="margin:0"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p id="dft" style="font-weight:600">Antes de comprar, mira la diferencia entre cuentas originales y genéricas.</p></div>
+  <img class="df" src="diferencia.png" alt="Tabla comparativa entre cuentas originales y genéricas" onerror="this.remove();document.getElementById('dfx').classList.remove('hidden')">
+  <div id="dfx" class="hidden"><b>Original:</b> acceso sin problemas todo el mes, solución inmediata si hay un inconveniente y renovación del mismo perfil el mes siguiente.<br><br><b>Genérica:</b> precio mucho más bajo y 30 días de servicio, que pueden no ser continuos si hay fallas; los días sin servicio se suman al final del mes.</div>
+  <button class="btn" id="dfok">Entendido</button>
+ </div>
+</div>
 <div id="veil" class="hidden"></div>
 <aside id="drawer" aria-label="Carrito de compras" inert>
  <header><h2 style="margin:0">Tu carrito</h2><button class="btn sec" id="cclose" aria-label="Cerrar carrito">✕</button></header>
  <div id="lines"></div>
- <p id="em" class="empty" style="color:var(--m)">Tu carrito está vacío. Elige un servicio del catálogo para empezar.</p>
+ <div id="em" class="empty" style="color:var(--m)"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p style="margin:0">Tu carrito está vacío. Elige un servicio del catálogo para empezar.</p></div>
  <div id="foot"><div id="tot"></div>
   <div class="cta" style="margin:0"><button class="btn" id="pay" style="flex:1">Ir a pagar</button><button class="btn dng" id="clr">Vaciar</button></div>
   <button class="btn sec" id="more">Seguir comprando</button>
@@ -425,6 +438,10 @@ $('#send').onclick=()=>{
  if(!cart.length)return wa('Hola, quiero consultar cómo enviar mi comprobante a Cuentas Phoenix. Este mensaje no confirma el pago.');
  wa('Hola, quiero iniciar este pedido en Cuentas Phoenix:\n\n'+cart.map((x,i)=>`${i+1}. ${x.name}\n${x.det}\nCantidad: ${x.q}\nSubtotal: ${money(x.price*x.q)}`).join('\n\n')+'\n\nTotal general: '+money(total())+'\n\nEste mensaje inicia el pedido y no confirma el pago. Adjunto mi comprobante para su verificación.',cart.some(x=>String(x.k).startsWith('R|'))?PH2:PH)};
 
+const dfm=$('#dfm'),dfClose=()=>{dfm.classList.add('hidden');ls('phoenix-dif','1')},dfOpen=()=>{dfm.classList.remove('hidden');$('#dfok').focus()};
+$('#dfok').onclick=dfClose;dfm.onclick=e=>{if(e.target===dfm)dfClose()};$('#dfo').onclick=dfOpen;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dfm.classList.contains('hidden'))dfClose()});
+if(!ls('phoenix-dif'))dfOpen();
 draw();show();
 </script>
 </body>
