@@ -142,7 +142,7 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
  <div class="steps">
   <div class="box"><h3>Elige</h3><p>Agrega al carrito lo que necesitas, con su modalidad y precio a la vista.</p></div>
   <div class="box"><h3>Paga</h3><p>Transfiere a la llave Bre-B o escanea el código QR.</p></div>
-  <div class="box"><h3>Envía el comprobante</h3><p>Te llevamos a WhatsApp con tu pedido listo para enviar.</p></div>
+  <div class="box"><h3>Confirma tu pago</h3><p>Pulsa «Ya pagué» y verás la confirmación en la página.</p></div>
  </div>
 </section>
 
@@ -235,12 +235,12 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
 
 <section id="v-pago" class="hidden">
  <h1 id="ptt" style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Medios de pago</h1>
- <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>¡Ya casi! Haz tu pago a la llave o al QR y envíanos el comprobante para terminar tu pedido.</p></div>
+ <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>¡Ya casi! Haz tu pago a la llave o al QR y pulsa «Ya pagué» para confirmar tu pedido.</p></div>
  <div class="pay">
-  <div class="box hidden" id="pst" role="status" style="display:grid;gap:8px;border-color:var(--c)"><h3 id="pst1" style="color:var(--c)"></h3><p id="pst2" style="margin:0"></p></div>
+  <div class="box hidden" id="pst" role="status" style="display:grid;gap:8px;border-color:var(--c)"><h3 id="pst1" style="color:var(--c)"></h3><p id="pst2" style="margin:0"></p><a class="btn hidden" id="pwa" href="#">Ir a WhatsApp</a></div>
   <div class="box hidden" id="pok" role="status" style="display:grid;gap:10px;border-color:#1faa59"><h3 style="color:#71e7ac">✅ Compra realizada</h3><p id="pom" style="margin:0"></p><div class="cta" style="margin:0"><button class="btn" id="pow">Coordinar entrega por WhatsApp</button><button class="btn sec" id="pos">Seguir comprando</button></div></div>
   <div class="box hidden" id="pbal" style="display:grid;gap:10px;border-color:var(--c)"><h3 style="color:var(--c)">Pagar con tu saldo</h3><div class="ln"><span>Saldo disponible</span><b id="pb1">…</b></div><div class="ln"><span>Total del pedido</span><b id="pb2"></b></div><div class="ln"><span>Saldo después de la compra</span><b id="pb3"></b></div><p class="err" id="pbe" role="alert"></p><div class="cta" style="margin:0"><button class="btn" id="pbb">Confirmar compra con saldo</button><button class="btn sec" id="pbr">Recargar saldo</button></div></div>
-  <div class="box hidden" id="prch" style="display:grid;gap:10px;border-color:var(--c)"><h3 style="color:var(--c)">¿Cuánto quieres recargar?</h3><div class="ln"><span>Saldo actual</span><b id="prs">…</b></div><div><label for="ram">Monto a recargar (COP)</label><input class="f" id="ram" type="number" min="1000" step="1000" inputmode="numeric" placeholder="Ej. 50000"></div><p class="err" id="pre" role="alert"></p><small style="color:var(--m)">Paga ese monto a la llave o al QR de abajo y pulsa «Enviar comprobante». Tu saldo se actualiza cuando verifiquemos el pago.</small></div>
+  <div class="box hidden" id="prch" style="display:grid;gap:10px;border-color:var(--c)"><h3 style="color:var(--c)">¿Cuánto quieres recargar?</h3><div class="ln"><span>Saldo actual</span><b id="prs">…</b></div><div><label for="ram">Monto a recargar (COP)</label><input class="f" id="ram" type="number" min="1000" step="1000" inputmode="numeric" placeholder="Ej. 50000"></div><p class="err" id="pre" role="alert"></p><small style="color:var(--m)">Paga ese monto a la llave o al QR de abajo y pulsa «Ya pagué». Tu saldo se actualiza cuando verifiquemos el pago.</small></div>
   <div class="box" id="sumbox"><h3 style="color:var(--c);margin-bottom:10px">Resumen de tu pedido</h3><div id="sum" style="display:grid;gap:8px"></div><p id="st" style="font:700 1.6rem Rajdhani;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--l)"></p></div>
   <div class="box" id="pdet" style="display:grid;gap:12px">
    <h3 style="color:var(--c)">Paga a nuestra llave o QR</h3>
@@ -248,8 +248,8 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
    <div>Titular: <b>CUENTAS PHOENIX CO.</b></div>
    <div class="qr"><img src="qr-breb.png" alt="Código QR de pago Bre-B de Cuentas Phoenix" onerror="qrNext(this)"></div>
    <div id="pnw" class="hidden"><label for="pnm">Nombre de quien hizo el pago (como aparece en tu banco o Nequi)</label><input class="f" id="pnm" autocomplete="name" placeholder="Ej. Juan Castiblanco"><p class="err" id="pne" role="alert"></p></div>
-   <p style="color:var(--m);margin:0">Cuando pagues, pulsa «Enviar comprobante» y adjunta la captura en WhatsApp.</p>
-   <div class="cta" style="margin:0"><button class="btn" id="send">Enviar comprobante</button><button class="btn sec" id="ct2">Copiar monto</button><button class="btn sec" data-p="inicio">Volver al inicio</button></div>
+   <p style="color:var(--m);margin:0">Cuando pagues, pulsa «Ya pagué» y espera aquí la confirmación.</p>
+   <div class="cta" style="margin:0"><button class="btn" id="send">Ya pagué</button><button class="btn sec" id="ct2">Copiar monto</button><button class="btn sec" data-p="inicio">Volver al inicio</button></div>
   </div>
  </div>
 </section>
@@ -379,7 +379,7 @@ function show(){
   ['q','md','pr','so'].forEach(i=>$('#'+i).value='');
   const pl=$('#pl');pl.replaceChildren(new Option('Todas',''));if(p!=='combos')[...new Set(DATA[p].map(x=>x.plat))].forEach(n=>pl.add(new Option(n,n)));
   if(p==='buscar')$('#q').value=gq;pills();$('#fd').open=innerWidth>760;render()}
- document.title=(p==='inicio'?'':TT(p)[0]+' · ')+'Cuentas Phoenix'+(document.body.classList.contains('xmas')?' 🎄':'');window.scrollTo(0,0);if(p!=='medios-de-pago'){RCH=false;clearInterval(wT);$('#pst').classList.add('hidden')}draw();drawSaldo();if(p==='revendedores'&&saldoOn()&&RSAL==null&&!RSE)saldoRefresh();if(p==='medios-de-pago'){$('#pok').classList.add('hidden');payUI();if(saldoOn()&&RSAL==null&&!RSE)saldoRefresh()}}
+ document.title=(p==='inicio'?'':TT(p)[0]+' · ')+'Cuentas Phoenix'+(document.body.classList.contains('xmas')?' 🎄':'');window.scrollTo(0,0);if(p!=='medios-de-pago'){RCH=false;stopWatch();$('#pst').classList.add('hidden')}draw();drawSaldo();if(p==='revendedores'&&saldoOn()&&RSAL==null&&!RSE)saldoRefresh();if(p==='medios-de-pago'){$('#pok').classList.add('hidden');payUI();if(saldoOn()&&RSAL==null&&!RSE)saldoRefresh()}}
 window.addEventListener('hashchange',show);
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 
@@ -401,14 +401,23 @@ try{RVT=sessionStorage.getItem('phoenix-rvt')||''}catch{}
 const SALDO_URL='https://script.google.com/macros/s/AKfycbzgltixtAmEeWy3L5YOtlaXI8k787Lk3A2At6NfZi22pqC8e-7uAb0zQwec4DuMfE4HlA/exec'; // ← Pega aquí la dirección de tu Apps Script (termina en /exec). Si queda vacío, el saldo está desactivado y todo funciona como antes.
 let pId='',pSig='';
 async function apiPub(o){if(!SALDO_URL)return null;try{const r=await fetch(SALDO_URL,{method:'POST',body:JSON.stringify(o)});return await r.json()}catch{return null}}
-let wT=0;
-function watch(id,tipo){clearInterval(wT);const t0=Date.now(),set=(a,b)=>{$('#pst1').textContent=a;$('#pst2').textContent=b};$('#pst').classList.remove('hidden');
- set('Verificando tu pago…','Cuando recibamos el pago te lo confirmamos aquí y por WhatsApp. Código '+id);
- const tick=async()=>{const r=await apiPub({op:'estado',id}),e=r&&r.ok?r.estado:'';
-  if(e==='pagado'){clearInterval(wT);set(tipo==='recarga'?'✅ Recarga confirmada':'✅ Pago confirmado','Código '+id+'. '+(tipo==='recarga'?'Tu saldo ya fue actualizado.':'Te enviaremos tu cuenta por WhatsApp.'));if(tipo==='recarga')saldoRefresh()}
-  else if(e==='revisar')set('Estamos revisando tu pago','Código '+id+'. Te escribiremos por WhatsApp en cuanto lo confirmemos.');
-  else if(Date.now()-t0>20*60000){clearInterval(wT);set('Aún no vemos tu pago','Código '+id+'. Si ya pagaste, envía tu comprobante por WhatsApp y lo confirmamos a mano.')}};
- wT=setInterval(tick,8000);setTimeout(tick,1500)}
+let wT=0,wC=0,wN=0;
+const ESPERA_MIN=5; // minutos sin confirmación antes de dejar el pago en espera
+function stopWatch(){wN++;clearInterval(wT);clearInterval(wC);$('#send').disabled=false}
+function watch(id,tipo,msg){stopWatch();const n=wN,t0=Date.now(),set=(a,b)=>{$('#pst1').textContent=a;$('#pst2').textContent=b};
+ let busy=false;$('#send').disabled=true;$('#pwa').classList.add('hidden');$('#pst').classList.remove('hidden');$('#pst').scrollIntoView({block:'center'});
+ const clock=()=>{const t=Math.floor((Date.now()-t0)/1000);set('⏳ Confirmando tu pago…','Código '+id+'. Tiempo: '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'. No cierres ni cambies de página.')};
+ const espera=()=>{stopWatch();const url='https://wa.me/'+(msg.to||PH)+'?text='+encodeURIComponent(msg.text);
+  set('Tu pago quedó en espera','Código '+id+'. Te llevamos a WhatsApp para revisarlo. Adjunta allí tu comprobante.');
+  $('#pwa').href=url;$('#pwa').classList.remove('hidden');
+  tgSend(`⏸️ ${id} quedó en espera. El cliente fue dirigido a WhatsApp para revisión.`);
+  const m=wN;setTimeout(()=>{if(m===wN&&page==='medios-de-pago')location.href=url},4000)};
+ const tick=async()=>{if(busy)return;busy=true;const r=await apiPub({op:'estado',id});busy=false;if(n!==wN)return;const e=r&&r.ok?r.estado:'';
+  if(e==='pagado'){stopWatch();set(tipo==='recarga'?'✅ Recarga confirmada':'✅ Pago confirmado','Código '+id+'. '+(tipo==='recarga'?'Tu saldo ya fue actualizado.':'Te enviaremos tu cuenta por WhatsApp.'));if(tipo==='recarga')saldoRefresh()}
+  else if(e==='revisar')espera();
+  else if(Date.now()-t0>ESPERA_MIN*60000)espera()};
+ clock();
+ return{start(){if(n!==wN)return;wC=setInterval(clock,1000);wT=setInterval(tick,5000);tick()},fail(){if(n===wN)espera()}}}
 
 async function saldoTok(u,p){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('phoenix-saldo:'+u+':'+p));return'k'+[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function saldoApi(o){if(!SALDO_URL||!RVU||!RVT)return null;try{const r=await fetch(SALDO_URL,{method:'POST',body:JSON.stringify({u:RVU,t:RVT,...o})});return await r.json()}catch{return{ok:false,error:'red'}}}
@@ -447,8 +456,8 @@ $('#lf').onsubmit=async e=>{e.preventDefault();const er=m=>$('#ler').textContent
 $('#rvout').onclick=()=>{RVD=null;RVU='';RVT='';RSAL=null;RSE=false;RCH=false;try{sessionStorage.removeItem('phoenix-rvu');sessionStorage.removeItem('phoenix-rvt')}catch{}DATA.revendedores=[];try{sessionStorage.removeItem('phoenix-rv')}catch{}cart=cart.filter(x=>!String(x.k).startsWith('R|'));save();toast('Sesión cerrada.');go('inicio')};
 $('#lw').onclick=()=>wa('Hola, quiero ser revendedor de Cuentas Phoenix.',PH2);
 /* Garantías: el reporte llega al celular por Telegram; si no está configurado o falla, se envía por WhatsApp */
-const TG={token:'9168760208:AAH9Ul6WjCwlyuxNcqcP1LKRega9ZKiT2jk',chat:'6619560723'}; // ← Pega aquí el token de tu bot y tu chat id (ver instrucciones)
-const tgSend=async t=>{if(!TG.token||!TG.chat)return false;try{return(await fetch('https://api.telegram.org/bot'+TG.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG.chat,text:((RVU?'👤 Revendedor: '+RVU+'\n':'')+(CW?'📱 WhatsApp: +'+CW+'\nhttps://wa.me/'+CW+'\n':'')+t).slice(0,3900)})})).ok}catch{return false}};
+/* El token de Telegram vive en el Apps Script (propiedades TG_TOKEN y TG_CHAT) */
+const tgSend=async t=>{const r=await apiPub({op:'aviso',text:(RVU?'👤 Revendedor: '+RVU+'\n':'')+(CW?'📱 WhatsApp: +'+CW+'\nhttps://wa.me/'+CW+'\n':'')+t});return!!(r&&r.ok)};
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{}};
 $('#gl').innerHTML=[...new Set(DATA.buscar.map(x=>x.name))].map(n=>`<option value="${n}">`).join('');
 const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82)};im.onerror=no;im.src=u});
@@ -470,7 +479,7 @@ $('#gf').onsubmit=async e=>{e.preventDefault();
  if(Date.now()-(+ls('phoenix-gar-t')||0)<60000)return err('Espera un minuto antes de enviar otro reporte.');
  const n=/^3\d{9}$/.test(ph0)?'57'+ph0:ph0,id='GAR-'+Date.now().toString(36).toUpperCase().slice(-6),link='https://wa.me/'+n+'?text='+encodeURIComponent('Hola, te escribe Cuentas Phoenix por tu garantía '+id+'.'),txt=`🔔 Nueva garantía ${id}\nCuenta: ${em}\nWhatsApp: +${n}\nServicio: ${pr||'No indicado'}\nTipo de problema: ${tp}${ot?'\nDescripción: '+ds:''}`;
  const b=$('#gs');b.disabled=true;b.textContent='Enviando…';let sent=false;
- if(TG.token&&TG.chat)try{const fd=new FormData();fd.append('chat_id',TG.chat);fd.append(np?'caption':'text',txt.slice(0,700)+'\n\n💬 Abrir chat con el cliente:\n'+link);fd.append('reply_markup',JSON.stringify({inline_keyboard:[[{text:'💬 Abrir WhatsApp del cliente',url:link}]]}));if(np)fd.append('photo',await shrink(f),'problema.jpg');sent=(await fetch('https://api.telegram.org/bot'+TG.token+'/'+(np?'sendPhoto':'sendMessage'),{method:'POST',body:fd})).ok}catch{}
+ try{const foto=np?await new Promise(async(ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result.split(',')[1]);fr.onerror=no;fr.readAsDataURL(await shrink(f))}):'';const r=await apiPub({op:'garantia',text:txt.slice(0,700)+'\n\n💬 Abrir chat con el cliente:\n'+link,link,foto});sent=!!(r&&r.ok)}catch{}
  b.disabled=false;b.textContent='Enviar reporte';
  if(sent)ls('phoenix-gar-t',Date.now());
  $('#gf').classList.add('hidden');$('#gok').classList.remove('hidden');
@@ -551,18 +560,18 @@ $('#send').onclick=()=>{
  if(RCH&&saldoOn()){const m=Math.round(+$('#ram').value);if(!(m>=1000))return $('#pre').textContent='Escribe el monto que vas a recargar (mínimo $1.000).';$('#pre').textContent='';
   if(needN&&nm.length<3)return $('#pne').textContent=msgN;$('#pne').textContent='';
   const rid='REC-'+Date.now().toString(36).toUpperCase().slice(-6);
-  wa(`Hola, quiero recargar ${money(m)} a mi saldo de revendedor (usuario: ${RVU}). Código ${rid}. Adjunto mi comprobante de pago.`,PH2);
-  tgSend(`💰 Solicitud de recarga ${rid}\nMonto: ${money(m)}\nQuien pagó: ${nm||'—'}\n${SALDO_URL?'Se acreditará sola cuando llegue el SMS del pago.':'Pendiente de verificar el comprobante y ajustar el saldo.'}`);
-  if(SALDO_URL)saldoApi({op:'recarga',id:rid,monto:m,nombre:nm}).then(r=>{if(r&&r.ok)watch(rid,'recarga');else toast('No pudimos registrar la recarga automática. Envía tu comprobante por WhatsApp.')});
-  toast('Solicitud enviada. Adjunta tu comprobante en WhatsApp.');return}
- if(!cart.length)return wa('Hola, quiero consultar cómo enviar mi comprobante a Cuentas Phoenix. Este mensaje no confirma el pago.');
+  const w=watch(rid,'recarga',{to:PH2,text:`Hola, mi recarga de ${money(m)} (usuario: ${RVU}) quedó en espera. Código ${rid}. Adjunto mi comprobante de pago.`});
+  tgSend(`💰 Solicitud de recarga ${rid}\nMonto: ${money(m)}\nQuien pagó: ${nm||'—'}`);
+  saldoApi({op:'recarga',id:rid,monto:m,nombre:nm}).then(r=>r&&r.ok?w.start():w.fail());
+  return}
+ if(!cart.length)return toast('Tu carrito está vacío.');
  if(needN&&nm.length<3)return $('#pne').textContent=msgN;$('#pne').textContent='';
  const id='PED-'+Date.now().toString(36).toUpperCase().slice(-6),res=cart.some(x=>String(x.k).startsWith('R|')),raw=total(),tot=money(raw),
  lines=cart.map((x,i)=>`${i+1}. ${x.name}\n${x.det}\nCantidad: ${x.q}\nSubtotal: ${money(x.price*x.q)}`).join('\n\n');
- wa('Hola, quiero iniciar este pedido en Cuentas Phoenix ('+id+'):\n\n'+lines+'\n\nTotal general: '+tot+'\n\nEste mensaje inicia el pedido y no confirma el pago. Adjunto mi comprobante para su verificación.',res?PH2:PH);
- tgSend(`🛒 Nuevo pedido ${id}${res?' (Revendedor)':''}\n\n${lines}\n\nTotal: ${tot}${nm?'\nQuien pagó: '+nm:''}\n\n${SALDO_URL?'Pendiente de confirmar por SMS.':'El cliente fue enviado a WhatsApp para adjuntar su comprobante.'}`);
- if(SALDO_URL)apiPub({op:'pedido',id,monto:raw,nombre:nm,whatsapp:CW,usuario:RVU,detalle:lines.replace(/\n+/g,' | ')}).then(r=>{if(r&&r.ok)watch(id,'tienda')});
- cart=[];save();toast('Pedido enviado. Adjunta tu comprobante en WhatsApp.')};
+ const w=watch(id,'tienda',{to:res?PH2:PH,text:'Hola, mi pago quedó en espera y necesito revisión. Pedido '+id+':\n\n'+lines+'\n\nTotal general: '+tot+(nm?'\nPagó: '+nm:'')+'\n\nAdjunto mi comprobante.'});
+ tgSend(`🛒 Nuevo pedido ${id}${res?' (Revendedor)':''}\n\n${lines}\n\nTotal: ${tot}${nm?'\nQuien pagó: '+nm:''}\n\nPendiente de confirmar.`);
+ apiPub({op:'pedido',id,monto:raw,nombre:nm,whatsapp:CW,usuario:RVU,detalle:lines.replace(/\n+/g,' | ')}).then(r=>r&&r.ok?w.start():w.fail());
+ cart=[];save()};
 
 document.addEventListener('click',e=>{const i=e.target.closest('.cimg');if(i){$('#zi').src=i.src;$('#zi').alt=i.alt;$('#zm').classList.remove('hidden')}});
 $('#zm').onclick=()=>$('#zm').classList.add('hidden');
