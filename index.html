@@ -146,6 +146,12 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
  </div>
 </section>
 
+<section id="v-ren" class="hidden">
+ <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Renovación</h1>
+ <p id="ren-msg" role="status"></p>
+ <div id="ren-list" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:16px"></div>
+ <div class="cta"><button class="btn" id="ren-up" type="button">Actualizar</button><button class="btn sec" id="ren-out" type="button">Cambiar número</button></div>
+</section>
 <section id="v-gate" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Antes de entrar a la tienda</h1>
  <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>Escribe tu número de WhatsApp para entrar. Así podemos atender tus pedidos y consultas.</p></div>
@@ -339,6 +345,7 @@ LinkedIn Premium,LinkedIn,0,0`)};
 DATA['ia-diseno'][0].v=[['Compartido con 9',14990],['Compartido con 4',24990],['Cuenta completa',89990]];
 const T={tienda:['Tienda','Cuentas de streaming, combos, música, herramientas de IA y más servicios digitales.'],'cuentas-individuales':['Cuentas individuales','Plataformas por pantalla o cuenta completa, en plan original y genérico.'],combos:['Combos','26 opciones por colección, con 1 pantalla de cada plataforma.'],musica:['Música','Servicios originales y genéricos para escuchar a tu ritmo.'],'ia-diseno':['IA y diseño','Herramientas para crear, diseñar y trabajar con inteligencia artificial.'],'otros-servicios':['Otros servicios','VPN, productividad, cursos y más soluciones digitales.'],revendedores:['Revendedores','Precios para distribuidores. Entra con tu usuario y contraseña.'],garantias:['Garantías','Reporta un problema con tu cuenta y adjunta una foto para que lo revisemos.'],'medios-de-pago':['Medios de pago','Llave Bre-B, código QR y envío de comprobante.']};
 const STORE=['cuentas-individuales','combos','musica','ia-diseno','otros-servicios'];
+T.renovacion=['Renovación','Tus cuentas y los días que faltan para el corte.'];
 const PAGES=['inicio',...Object.keys(T),'buscar'];
 const TT=p=>p==='buscar'?['Resultados de búsqueda','Resultados en todo el catálogo.']:T[p];let gq='';
 /* Combos: N=Netflix D=Disney+ P=Prime H=HBO Max C=Crunchyroll */
@@ -364,15 +371,15 @@ const badge=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;const k=Ob
 const wa=(m,to=PH)=>window.open('https://wa.me/'+to+'?text='+encodeURIComponent(m),'_blank','noopener');
 
 /* Navegación */
-$('#nav').innerHTML=['tienda','revendedores','garantias','medios-de-pago'].map(k=>`<button data-p="${k}">${T[k][0]}</button>`).join('');
+$('#nav').innerHTML=['tienda','renovacion','revendedores','garantias','medios-de-pago'].map(k=>`<button data-p="${k}">${T[k][0]}</button>`).join('');
 $('#cats').innerHTML=['tienda','garantias','revendedores'].map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Entrar</b></button>`).join('');
 $('#tcats').innerHTML=STORE.map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Ver productos</b></button>`).join('');
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rc]');if(r){rcat=r.dataset.rc;pills();render();return}const b=e.target.closest('[data-p]');if(!b)return;closeCart();RCH=false;go(b.dataset.p)});
 function go(p){if(!PAGES.includes(p))p='inicio';if(location.hash!=='#'+p)location.hash=p;else show()}
 function show(){
  const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';page=p;
- const lg=p==='revendedores'&&!RVD,gt=!CW&&p!=='revendedores'&&(p==='tienda'||p==='buscar'||STORE.includes(p)),cat=!['inicio','medios-de-pago','garantias','tienda'].includes(p)&&!lg&&!gt;$('#v-tienda').classList.toggle('hidden',p!=='tienda'||gt);$('#v-gate').classList.toggle('hidden',!gt);if(gt)setTimeout(()=>$('#wn').focus(),50);$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
- $('#v-inicio').classList.toggle('hidden',p!=='inicio');$('#v-cat').classList.toggle('hidden',!cat);$('#v-pago').classList.toggle('hidden',p!=='medios-de-pago');
+ const lg=p==='revendedores'&&!RVD,gt=!CW&&p!=='revendedores'&&(p==='tienda'||p==='renovacion'||p==='buscar'||STORE.includes(p)),cat=!['renovacion','inicio','medios-de-pago','garantias','tienda'].includes(p)&&!lg&&!gt;$('#v-tienda').classList.toggle('hidden',p!=='tienda'||gt);$('#v-gate').classList.toggle('hidden',!gt);if(gt)setTimeout(()=>$('#wn').focus(),50);$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
+ $('#v-inicio').classList.toggle('hidden',p!=='inicio');$('#v-ren').classList.toggle('hidden',p!=='renovacion'||gt);if(p==='renovacion'&&!gt)renovar();$('#v-cat').classList.toggle('hidden',!cat);$('#v-pago').classList.toggle('hidden',p!=='medios-de-pago');
  const cur=STORE.includes(p)||p==='buscar'?'tienda':p;document.querySelectorAll('nav [data-p]').forEach(b=>b.dataset.p===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(cat){rcat='';$('#btien').classList.toggle('hidden',p==='revendedores');$('#ct').textContent=TT(p)[0];$('#ci').textContent=TT(p)[1];$('#fd').classList.toggle('hidden',p==='combos');
@@ -402,7 +409,7 @@ const SALDO_URL='https://script.google.com/macros/s/AKfycbzgltixtAmEeWy3L5YOtlaX
 let pId='',pSig='';
 async function apiPub(o){if(!SALDO_URL)return null;try{const r=await fetch(SALDO_URL,{method:'POST',body:JSON.stringify(o)});return await r.json()}catch{return null}}
 let wT=0,wC=0,wN=0;
-const ESPERA_MIN=5; // minutos sin confirmación antes de dejar el pago en espera
+const ESPERA_MIN=0.5; // minutos sin confirmación antes de dejar el pago en espera
 function stopWatch(){wN++;clearInterval(wT);clearInterval(wC);$('#send').disabled=false}
 function watch(id,tipo,msg){stopWatch();const n=wN,t0=Date.now(),set=(a,b)=>{$('#pst1').textContent=a;$('#pst2').textContent=b};
  let busy=false;$('#send').disabled=true;$('#pwa').classList.add('hidden');$('#pst').classList.remove('hidden');$('#pst').scrollIntoView({block:'center'});
@@ -600,6 +607,17 @@ if(xmSeason&&ls('phoenix-xmas')!=='off')setXm(true);
 try{CW=sessionStorage.getItem('phoenix-wa')||''}catch{}
 if(CW)$('#gph').value=CW;
 $('#wf').onsubmit=e=>{e.preventDefault();const d=$('#wn').value.replace(/\D/g,''),n=/^3\d{9}$/.test(d)?'57'+d:d;if(!/^\d{10,15}$/.test(n))return $('#we').textContent='Escribe tu número de WhatsApp con 10 dígitos, por ejemplo 3001234567.';$('#we').textContent='';CW=n;try{sessionStorage.setItem('phoenix-wa',n)}catch{}$('#gph').value=n;show()};
+let renN=0;
+async function renovar(){const n=++renN,msg=$('#ren-msg'),list=$('#ren-list');list.replaceChildren();msg.textContent='Buscando tus cuentas…';
+ const r=await apiPub({op:'renovacion',numero:CW});if(n!==renN)return;
+ if(!r||!r.ok){msg.textContent='No pudimos consultar tus cuentas. Intenta de nuevo en un momento.';return}
+ if(!r.cuentas.length){msg.textContent='No encontramos cuentas con el número '+CW.slice(-10)+'.';return}
+ msg.textContent=r.cuentas[0].nombre+', estas son tus cuentas:';
+ r.cuentas.forEach(c=>{const d=String(c.dias).trim(),v=Number(d),txt=!d?'Sin fecha de corte':!/^-?\d+$/.test(d)?'Corte: '+d:v<0?'Venció hace '+(-v)+(v===-1?' día':' días'):v===0?'Vence hoy':'Faltan '+v+(v===1?' día':' días');
+  const box=document.createElement('div');box.className='box';
+  [['h3',c.plataforma],['p',c.nombre],['p','Precio: '+(c.precio||'por confirmar')],['b',txt]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});list.append(box)})}
+$('#ren-up').onclick=renovar;
+$('#ren-out').onclick=()=>{renN++;CW='';try{sessionStorage.removeItem('phoenix-wa')}catch{}$('#wn').value='';$('#gph').value='';show()};
 draw();show();
 </script>
 </body>
