@@ -613,9 +613,16 @@ async function renovar(){const n=++renN,msg=$('#ren-msg'),list=$('#ren-list');li
  if(!r||!r.ok){msg.textContent='No pudimos consultar tus cuentas. Intenta de nuevo en un momento.';return}
  if(!r.cuentas.length){msg.textContent='No encontramos cuentas con el número '+CW.slice(-10)+'.';return}
  msg.textContent=r.cuentas[0].nombre+', estas son tus cuentas:';
- r.cuentas.forEach(c=>{const d=String(c.dias).trim(),v=Number(d),txt=!d?'Sin fecha de corte':!/^-?\d+$/.test(d)?'Corte: '+d:v<0?'Venció hace '+(-v)+(v===-1?' día':' días'):v===0?'Vence hoy':'Faltan '+v+(v===1?' día':' días');
+ r.cuentas.forEach((c,i)=>{const d=String(c.dias).trim(),v=Number(d),txt=!d?'Sin fecha de corte':!/^-?\d+$/.test(d)?'Corte: '+d:v<0?'Venció hace '+(-v)+(v===-1?' día':' días'):v===0?'Vence hoy':'Faltan '+v+(v===1?' día':' días');
   const box=document.createElement('div');box.className='box';
-  [['h3',c.plataforma],['p',c.nombre],['p','Precio: '+(c.precio||'por confirmar')],['b',txt]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});list.append(box)})}
+  [['h3',c.plataforma],['p',c.nombre],['p','Precio: '+(c.precio||'por confirmar')],['b',txt]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});
+  const price=Number(String(c.precio).replace(/,\d{1,2}\s*$/,'').replace(/\D/g,'')),btn=document.createElement('button');
+  btn.type='button';btn.className='btn';btn.style.marginTop='10px';btn.textContent=price>0?'Renovar':'Consultar renovación';
+  btn.onclick=()=>{if(!(price>0))return wa('Hola, quiero renovar '+c.plataforma+' (número '+CW.slice(-10)+').');
+   const k='REN|'+CW+'|'+c.plataforma+'|'+c.nombre+'|'+i;RCH=false;
+   if(!cart.some(x=>x.k===k))add({k,name:'Renovación: '+c.plataforma,det:c.nombre+' · '+CW.slice(-10)+' · '+txt,price,q:1,plat:c.plataforma});
+   go('medios-de-pago')};
+  box.append(btn);list.append(box)})}
 $('#ren-up').onclick=renovar;
 $('#ren-out').onclick=()=>{renN++;CW='';try{sessionStorage.removeItem('phoenix-wa')}catch{}$('#wn').value='';$('#gph').value='';show()};
 draw();show();
