@@ -615,7 +615,7 @@ async function renovar(){const n=++renN,msg=$('#ren-msg'),list=$('#ren-list');li
  msg.textContent=r.cuentas[0].nombre+', estas son tus cuentas:';
  r.cuentas.forEach((c,i)=>{const d=String(c.dias).trim(),v=Number(d),txt=!d?'Sin fecha de corte':!/^-?\d+$/.test(d)?'Corte: '+d:v<0?'Venció hace '+(-v)+(v===-1?' día':' días'):v===0?'Vence hoy':'Faltan '+v+(v===1?' día':' días');
   const box=document.createElement('div');box.className='box';
-  [['h3',c.plataforma],['p',c.nombre],['p','Precio: '+(c.precio||'por confirmar')],['b',txt]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});
+  [['h3',c.plataforma],['p',c.nombre],['p','Precio: '+(c.precio||'por confirmar')],['p','Fecha de corte: '+(c.fecha||'sin fecha')],['b',txt]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});
   const price=Number(String(c.precio).replace(/,\d{1,2}\s*$/,'').replace(/\D/g,'')),btn=document.createElement('button');
   btn.type='button';btn.className='btn';btn.style.marginTop='10px';btn.textContent=price>0?'Renovar':'Consultar renovación';
   btn.onclick=()=>{if(!(price>0))return wa('Hola, quiero renovar '+c.plataforma+' (número '+CW.slice(-10)+').');
