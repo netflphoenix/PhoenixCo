@@ -637,11 +637,13 @@ function verCodigos(){codStop();const n=codN,num=CW,clave=$('#cod-pin').value.tr
  if(!clave){msg.textContent='Escribe tu clave.';return}msg.textContent='Buscando…';
  const tick=async()=>{const r=await apiPub({op:'codigos',numero:num,clave,plataforma});if(n!==codN||num!==CW)return;
   if(!r||!r.ok){msg.textContent=r&&r.error==='clave'?'Clave incorrecta.':r&&r.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos.':'No pudimos consultar. Intenta de nuevo.';return}
-  list.replaceChildren();r.codigos.forEach(c=>{const box=document.createElement('div');box.className='box';
+  list.replaceChildren();const re={netflix:/netflix/i,disney:/disney/i,amazon:/amazon|prime/i,universal:/universal/i,hbo:/hbo|max/i}[plataforma];
+  r.codigos=r.codigos.filter(c=>re.test(c.plataforma));
+  r.codigos.forEach(c=>{const box=document.createElement('div');box.className='box';
    [['h3',c.plataforma],['h2',c.codigo],['p','Recibido a las '+new Date(c.fecha).toLocaleTimeString('es-CO')]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});list.append(box)});
   const venc=r.vencidas||[];
   if(venc.length){const box=document.createElement('div');box.className='box';const t=document.createElement('h3');t.textContent='Cuenta vencida';const p=document.createElement('p');p.textContent=venc.join(', ');const a=document.createElement('a');a.className='btn';a.href='#renovacion';a.textContent='Ir a Renovación';box.append(t,p,a);list.append(box)}
-  if(r.activas===0){msg.textContent=venc.length?'':'No encontramos cuentas activas de '+nom+' con este número.';return}
+  if(r.activas===0){msg.textContent=venc.length?'':'No hay ninguna venta de '+nom+' a este número.';return}
   const sigue=Date.now()<fin;msg.textContent=(r.codigos.length?'Usa el más reciente.':'Aún no hay códigos.')+(sigue?' Actualizando…':' Pulsa «Ver códigos» para buscar otra vez.');
   if(sigue)codT=setTimeout(tick,10000)};
  tick()}
