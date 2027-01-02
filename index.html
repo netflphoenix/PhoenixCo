@@ -152,6 +152,15 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
  <div id="ren-list" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:16px"></div>
  <div class="cta"><button class="btn" id="ren-up" type="button">Actualizar</button><button class="btn sec" id="ren-out" type="button">Cambiar número</button></div>
 </section>
+<section id="v-cod" class="hidden">
+ <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Códigos</h1>
+ <p>Pide el código en la plataforma, escribe tu clave y pulsa «Ver códigos».</p>
+ <input id="cod-pin" style="color:#111;background:#fff;border:1px solid #999;border-radius:8px;padding:10px 12px;font-size:16px" type="password" inputmode="numeric" maxlength="6" placeholder="Tu clave" aria-label="Tu clave" autocomplete="off">
+ <button class="btn" id="cod-go" type="button">Ver códigos</button>
+ <p id="cod-msg" role="status"></p>
+ <div id="cod-list" style="display:grid;gap:12px"></div>
+ <button class="btn sec" id="cod-key" type="button" style="font-size:.85rem;padding:6px 12px;margin-top:16px">¿No tienes clave? Solicítala</button>
+</section>
 <section id="v-gate" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Antes de entrar a la tienda</h1>
  <div class="say"><img class="ms" src="mascota.png" alt="" onerror="this.remove()"><p>Escribe tu número de WhatsApp para entrar. Así podemos atender tus pedidos y consultas.</p></div>
@@ -217,17 +226,7 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
   </fieldset>
   <div id="gcw" class="box hidden" style="gap:12px;border-color:var(--c)">
    <b>Consulta tu código aquí</b>
-   <div class="opts">
-    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://reusable.email/es/netflix.phoenix@reusable.email/inbox">Netflix</a>
-    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://reusable.email/es/disney.phoenix@reusable.email">Disney+</a>
-    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://reusable.email/es/Amazon.phoenix@reusable.email">Amazon</a>
-    <a class="btn" target="_blank" rel="noopener noreferrer" href="https://reusable.email/es/hbo.phoenix@reusable.email">HBO</a>
-   </div>
-   <b>¿No tienes la contraseña?</b>
-   <small style="color:var(--m)">La contraseña de cada página de códigos cambia cada mes. Pídela por WhatsApp a Soporte Phoenix:</small>
-   <div class="opts">
-    <button type="button" class="btn sec" data-pw="Netflix">Netflix</button><button type="button" class="btn sec" data-pw="Disney+">Disney+</button><button type="button" class="btn sec" data-pw="Amazon">Amazon</button><button type="button" class="btn sec" data-pw="HBO">HBO</button>
-   </div>
+   <div class="opts"><button type="button" class="btn" data-p="codigos">Ir a Códigos</button></div>
   </div>
   <div id="gpw" class="box hidden" style="border-color:var(--c)"><b>¿No aparece tu perfil?</b><p style="margin:8px 0 0">Si no hay un perfil con tu nombre en la cuenta, puedes elegir cualquier perfil que tenga número y personalizarlo con tu nombre y el avatar que desees.</p></div>
   <div id="gdw" class="hidden"><label for="gd">Explica qué pasa</label><textarea class="f" id="gd" rows="5" placeholder="¿Qué pasa? ¿Desde cuándo? ¿Qué mensaje te aparece?"></textarea></div>
@@ -346,6 +345,7 @@ DATA['ia-diseno'][0].v=[['Compartido con 9',14990],['Compartido con 4',24990],['
 const T={tienda:['Tienda','Cuentas de streaming, combos, música, herramientas de IA y más servicios digitales.'],'cuentas-individuales':['Cuentas individuales','Plataformas por pantalla o cuenta completa, en plan original y genérico.'],combos:['Combos','26 opciones por colección, con 1 pantalla de cada plataforma.'],musica:['Música','Servicios originales y genéricos para escuchar a tu ritmo.'],'ia-diseno':['IA y diseño','Herramientas para crear, diseñar y trabajar con inteligencia artificial.'],'otros-servicios':['Otros servicios','VPN, productividad, cursos y más soluciones digitales.'],revendedores:['Revendedores','Precios para distribuidores. Entra con tu usuario y contraseña.'],garantias:['Garantías','Reporta un problema con tu cuenta y adjunta una foto para que lo revisemos.'],'medios-de-pago':['Medios de pago','Llave Bre-B, código QR y envío de comprobante.']};
 const STORE=['cuentas-individuales','combos','musica','ia-diseno','otros-servicios'];
 T.renovacion=['Renovación','Tus cuentas y los días que faltan para el corte.'];
+T.codigos=['Códigos','Tus códigos de inicio de sesión.'];
 const PAGES=['inicio',...Object.keys(T),'buscar'];
 const TT=p=>p==='buscar'?['Resultados de búsqueda','Resultados en todo el catálogo.']:T[p];let gq='';
 /* Combos: N=Netflix D=Disney+ P=Prime H=HBO Max C=Crunchyroll */
@@ -371,15 +371,15 @@ const badge=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;const k=Ob
 const wa=(m,to=PH)=>window.open('https://wa.me/'+to+'?text='+encodeURIComponent(m),'_blank','noopener');
 
 /* Navegación */
-$('#nav').innerHTML=['tienda','renovacion','revendedores','garantias','medios-de-pago'].map(k=>`<button data-p="${k}">${T[k][0]}</button>`).join('');
+$('#nav').innerHTML=['tienda','renovacion','codigos','revendedores','garantias','medios-de-pago'].map(k=>`<button data-p="${k}">${T[k][0]}</button>`).join('');
 $('#cats').innerHTML=['tienda','garantias','revendedores'].map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Entrar</b></button>`).join('');
 $('#tcats').innerHTML=STORE.map(k=>[k,T[k]]).map(([k,[n,d]])=>`<button class="box cat" data-p="${k}"><h3>${n}</h3><p>${d}</p><b>Ver productos</b></button>`).join('');
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rc]');if(r){rcat=r.dataset.rc;pills();render();return}const b=e.target.closest('[data-p]');if(!b)return;closeCart();RCH=false;go(b.dataset.p)});
 function go(p){if(!PAGES.includes(p))p='inicio';if(location.hash!=='#'+p)location.hash=p;else show()}
 function show(){
  const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';page=p;
- const lg=p==='revendedores'&&!RVD,gt=!CW&&p!=='revendedores'&&(p==='tienda'||p==='renovacion'||p==='buscar'||STORE.includes(p)),cat=!['renovacion','inicio','medios-de-pago','garantias','tienda'].includes(p)&&!lg&&!gt;$('#v-tienda').classList.toggle('hidden',p!=='tienda'||gt);$('#v-gate').classList.toggle('hidden',!gt);if(gt)setTimeout(()=>$('#wn').focus(),50);$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
- $('#v-inicio').classList.toggle('hidden',p!=='inicio');$('#v-ren').classList.toggle('hidden',p!=='renovacion'||gt);if(p==='renovacion'&&!gt)renovar();$('#v-cat').classList.toggle('hidden',!cat);$('#v-pago').classList.toggle('hidden',p!=='medios-de-pago');
+ const lg=p==='revendedores'&&!RVD,gt=!CW&&p!=='revendedores'&&(p==='tienda'||p==='renovacion'||p==='codigos'||p==='buscar'||STORE.includes(p)),cat=!['codigos','renovacion','inicio','medios-de-pago','garantias','tienda'].includes(p)&&!lg&&!gt;$('#v-tienda').classList.toggle('hidden',p!=='tienda'||gt);$('#v-gate').classList.toggle('hidden',!gt);if(gt)setTimeout(()=>$('#wn').focus(),50);$('#v-login').classList.toggle('hidden',!lg);$('#rvout').classList.toggle('hidden',p!=='revendedores'||lg);$('#v-gar').classList.toggle('hidden',p!=='garantias');
+ $('#v-inicio').classList.toggle('hidden',p!=='inicio');$('#v-cod').classList.toggle('hidden',p!=='codigos'||gt);codStop();$('#v-ren').classList.toggle('hidden',p!=='renovacion'||gt);if(p==='renovacion'&&!gt)renovar();$('#v-cat').classList.toggle('hidden',!cat);$('#v-pago').classList.toggle('hidden',p!=='medios-de-pago');
  const cur=STORE.includes(p)||p==='buscar'?'tienda':p;document.querySelectorAll('nav [data-p]').forEach(b=>b.dataset.p===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(cat){rcat='';$('#btien').classList.toggle('hidden',p==='revendedores');$('#ct').textContent=TT(p)[0];$('#ci').textContent=TT(p)[1];$('#fd').classList.toggle('hidden',p==='combos');
@@ -472,7 +472,6 @@ $('#gi').onchange=()=>{const f=$('#gi').files[0],v=$('#gv');if(f&&f.type.startsW
 const gtype=()=>(document.querySelector('input[name=gt]:checked')||{}).value||'';
 const gsync=()=>{$('#gpw').classList.toggle('hidden',gtype()!=='Perfil no aparece');$('#gcw').classList.toggle('hidden',gtype()!=='Código');$('#gcw').style.display=gtype()==='Código'?'grid':'';const t=gtype(),o=t==='Otro',f=o||t==='Membresía';$('#gdw').classList.toggle('hidden',!o);$('#giw').classList.toggle('hidden',!f);$('#giw label').textContent=t==='Membresía'?'Foto que muestre que la cuenta no tiene una suscripción activa':'Foto del problema'};
 document.querySelectorAll('input[name=gt]').forEach(r=>r.onchange=gsync);
-document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>wa('Hola, Soporte Phoenix. 🤩\n\nQuiero solicitar la contraseña para la página de códigos de '+b.dataset.pw+'.','573214257630'));
 $('#gn').onclick=()=>{$('#gf').reset();gsync();$('#gv').classList.add('hidden');$('#gok').classList.add('hidden');$('#gf').classList.remove('hidden')};
 $('#gf').onsubmit=async e=>{e.preventDefault();
  const err=m=>$('#ger').textContent=m,em=$('#ge').value.trim(),ds=$('#gd').value.trim(),pr=$('#gp').value.trim(),ph0=$('#gph').value.replace(/\D/g,''),f=$('#gi').files[0],tp=gtype(),ot=tp==='Otro',np=ot||tp==='Membresía';err('');
@@ -625,6 +624,22 @@ async function renovar(){const n=++renN,msg=$('#ren-msg'),list=$('#ren-list');li
   box.append(btn);list.append(box)})}
 $('#ren-up').onclick=renovar;
 $('#ren-out').onclick=()=>{renN++;CW='';try{sessionStorage.removeItem('phoenix-wa')}catch{}$('#wn').value='';$('#gph').value='';show()};
+let codT=0,codN=0;
+function codStop(){codN++;clearTimeout(codT);$('#cod-list').replaceChildren();$('#cod-msg').textContent=''}
+function verCodigos(){codStop();const n=codN,num=CW,clave=$('#cod-pin').value.trim(),msg=$('#cod-msg'),list=$('#cod-list'),fin=Date.now()+180000;
+ if(!clave){msg.textContent='Escribe tu clave.';return}msg.textContent='Buscando…';
+ const tick=async()=>{const r=await apiPub({op:'codigos',numero:num,clave});if(n!==codN||num!==CW)return;
+  if(!r||!r.ok){msg.textContent=r&&r.error==='clave'?'Clave incorrecta.':r&&r.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos.':'No pudimos consultar. Intenta de nuevo.';return}
+  list.replaceChildren();r.codigos.forEach(c=>{const box=document.createElement('div');box.className='box';
+   [['h3',c.plataforma],['h2',c.codigo],['p','Recibido a las '+new Date(c.fecha).toLocaleTimeString('es-CO')]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});list.append(box)});
+  const sigue=Date.now()<fin;msg.textContent=(r.codigos.length?'Usa el más reciente.':'Aún no hay códigos.')+(sigue?' Actualizando…':' Pulsa «Ver códigos» para buscar otra vez.');
+  if(sigue)codT=setTimeout(tick,10000)};
+ tick()}
+$('#cod-go').onclick=verCodigos;
+$('#cod-key').onclick=async()=>{codStop();const n=codN,b=$('#cod-key'),msg=$('#cod-msg');b.disabled=true;msg.textContent='Enviando solicitud…';
+ const r=await apiPub({op:'pedirclave',numero:CW});b.disabled=false;if(n!==codN)return;
+ msg.textContent=r&&r.ok?'Solicitud enviada. Te mandaremos la clave por WhatsApp.':r&&r.error==='sin_compras'?'Ese número no tiene compras registradas.':'No pudimos enviar la solicitud. Intenta de nuevo.'};
+$('#ren-out').addEventListener('click',()=>{$('#cod-pin').value=''});
 draw();show();
 </script>
 </body>
