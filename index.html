@@ -154,12 +154,17 @@ function qrNext(im){const i=(+im.dataset.i||0)+1;if(i<QRP.length){im.dataset.i=i
 </section>
 <section id="v-cod" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Códigos</h1>
- <p>Pide el código en la plataforma, escribe tu clave y pulsa «Ver códigos».</p>
+ <p>Pide el código en la plataforma, elígela aquí, escribe tu clave y pulsa «Ver códigos».</p>
+ <select id="cod-plat" aria-label="Plataforma" style="color:#111;background:#fff;border:1px solid #999;border-radius:8px;padding:10px 12px;font-size:16px;display:block;margin-bottom:10px">
+  <option value="">Elige la plataforma</option><option value="netflix">Netflix</option><option value="disney">Disney</option><option value="amazon">Amazon Prime</option><option value="universal">Universal</option><option value="hbo">HBO</option>
+ </select>
  <input id="cod-pin" style="color:#111;background:#fff;border:1px solid #999;border-radius:8px;padding:10px 12px;font-size:16px" type="password" inputmode="numeric" maxlength="6" placeholder="Tu clave" aria-label="Tu clave" autocomplete="off">
  <button class="btn" id="cod-go" type="button">Ver códigos</button>
  <p id="cod-msg" role="status"></p>
  <div id="cod-list" style="display:grid;gap:12px"></div>
  <button class="btn sec" id="cod-key" type="button" style="font-size:.85rem;padding:6px 12px;margin-top:16px">¿No tienes clave? Solicítala</button>
+ <div class="box" style="margin-top:16px"><p>Esta página de códigos es <b>solo para cuentas originales</b>. Para los códigos de cuentas genéricas, contacta a un asesor.</p><button class="btn sec" id="cod-gen" type="button">Pedir código de cuenta genérica</button></div>
+ <div class="box" style="margin-top:12px"><p>¿El código no funciona?</p><button class="btn sec" id="cod-fail" type="button">Hablar con un asesor por WhatsApp</button></div>
 </section>
 <section id="v-gate" class="hidden">
  <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:12px">Antes de entrar a la tienda</h1>
@@ -627,18 +632,24 @@ $('#ren-out').onclick=()=>{renN++;CW='';try{sessionStorage.removeItem('phoenix-w
 let codT=0,codN=0;
 function codStop(){codN++;clearTimeout(codT);$('#cod-list').replaceChildren();$('#cod-msg').textContent=''}
 function verCodigos(){codStop();const n=codN,num=CW,clave=$('#cod-pin').value.trim(),msg=$('#cod-msg'),list=$('#cod-list'),fin=Date.now()+180000;
+ const plataforma=$('#cod-plat').value,nom=$('#cod-plat').selectedOptions[0].text;
+ if(!plataforma){msg.textContent='Elige la plataforma.';return}
  if(!clave){msg.textContent='Escribe tu clave.';return}msg.textContent='Buscando…';
- const tick=async()=>{const r=await apiPub({op:'codigos',numero:num,clave});if(n!==codN||num!==CW)return;
+ const tick=async()=>{const r=await apiPub({op:'codigos',numero:num,clave,plataforma});if(n!==codN||num!==CW)return;
   if(!r||!r.ok){msg.textContent=r&&r.error==='clave'?'Clave incorrecta.':r&&r.error==='bloqueado'?'Demasiados intentos. Espera 15 minutos.':'No pudimos consultar. Intenta de nuevo.';return}
   list.replaceChildren();r.codigos.forEach(c=>{const box=document.createElement('div');box.className='box';
    [['h3',c.plataforma],['h2',c.codigo],['p','Recibido a las '+new Date(c.fecha).toLocaleTimeString('es-CO')]].forEach(([t,x])=>{const el=document.createElement(t);el.textContent=x;box.append(el)});list.append(box)});
   const venc=r.vencidas||[];
   if(venc.length){const box=document.createElement('div');box.className='box';const t=document.createElement('h3');t.textContent='Cuenta vencida';const p=document.createElement('p');p.textContent=venc.join(', ');const a=document.createElement('a');a.className='btn';a.href='#renovacion';a.textContent='Ir a Renovación';box.append(t,p,a);list.append(box)}
-  if(r.activas===0){msg.textContent=venc.length?'':'No encontramos cuentas activas con este número.';return}
+  if(r.activas===0){msg.textContent=venc.length?'':'No encontramos cuentas activas de '+nom+' con este número.';return}
   const sigue=Date.now()<fin;msg.textContent=(r.codigos.length?'Usa el más reciente.':'Aún no hay códigos.')+(sigue?' Actualizando…':' Pulsa «Ver códigos» para buscar otra vez.');
   if(sigue)codT=setTimeout(tick,10000)};
  tick()}
 $('#cod-go').onclick=verCodigos;
+$('#cod-plat').onchange=codStop;
+const codAsesor=t=>{const s=$('#cod-plat'),p=s.value?' de '+s.selectedOptions[0].text:'';wa('Hola, '+t+p+'. Mi número es '+CW.slice(-10)+'.')};
+$('#cod-gen').onclick=()=>codAsesor('necesito el código de una cuenta genérica');
+$('#cod-fail').onclick=()=>codAsesor('no me funciona el código');
 $('#cod-key').onclick=async()=>{codStop();const n=codN,b=$('#cod-key'),msg=$('#cod-msg');b.disabled=true;msg.textContent='Enviando solicitud…';
  const r=await apiPub({op:'pedirclave',numero:CW});b.disabled=false;if(n!==codN)return;
  msg.textContent=r&&r.ok?'Solicitud enviada. Te mandaremos la clave por WhatsApp.':r&&r.error==='sin_compras'?'Ese número no tiene compras registradas.':'No pudimos enviar la solicitud. Intenta de nuevo.'};
